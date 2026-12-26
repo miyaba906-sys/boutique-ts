@@ -40,6 +40,14 @@ npm run dev
 ```bash
 npm run build
 ```
+## Partie 2
+
+- Message « panier vide » et bouton « Vider le panier »
+- Stock respecté
+- Quantités modifiables avec + et -
+- Tri par prix ou par nom
+- Sous-total, remise et livraison (offerte dès 30 000 F après remise)
+- Panier gardé après rechargement
 
 ## Auteure
 
