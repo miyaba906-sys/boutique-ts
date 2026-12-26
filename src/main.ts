@@ -18,8 +18,15 @@ const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+const panierVide = trouver<HTMLParagraphElement>("#panier-vide");
+const boutonVider = trouver<HTMLButtonElement>("#vider");
 
 let panier: LignePanier[] = [];
+
+function majPanier(nouveau: LignePanier[]): void {
+  panier = nouveau;
+  afficherPanier();
+}
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -42,8 +49,7 @@ function creerCarte(produit: Produit): HTMLElement {
   }
 
   bouton.addEventListener("click", () => {
-    panier = ajouterAuPanier(panier, produit);
-    afficherPanier();
+    majPanier(ajouterAuPanier(panier, produit));
   });
 
   carte.append(titre, prix, bouton);
@@ -55,9 +61,9 @@ function produitsAffiches(): Produit[] {
   const categorie = filtreCategorie.value;
 
   return catalogue.filter(
-    (produit) =>
-      (categorie === "toutes" || produit.categorie === categorie) &&
-      produit.nom.toLowerCase().includes(texte)
+    (p) =>
+      (categorie === "toutes" || p.categorie === categorie) &&
+      p.nom.toLowerCase().includes(texte)
   );
 }
 
@@ -84,8 +90,7 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
   bouton.type = "button";
   bouton.textContent = "Retirer";
   bouton.addEventListener("click", () => {
-    panier = retirerDuPanier(panier, ligne.produit.id);
-    afficherPanier();
+    majPanier(retirerDuPanier(panier, ligne.produit.id));
   });
 
   element.append(bouton);
@@ -96,10 +101,15 @@ function afficherPanier(): void {
   listePanier.replaceChildren(...panier.map((l) => creerLignePanier(l)));
   zoneTotal.textContent = formatPrix(totalPanier(panier));
   compteur.textContent = String(nombreArticles(panier));
+  panierVide.hidden = panier.length > 0;
+  boutonVider.disabled = panier.length === 0;
 }
 
 champRecherche.addEventListener("input", afficherCatalogue);
 filtreCategorie.addEventListener("change", afficherCatalogue);
+boutonVider.addEventListener("click", () => {
+  if (confirm("Vider le panier ?")) majPanier([]);
+});
 
 afficherCatalogue();
 afficherPanier();
