@@ -1,3 +1,4 @@
+import type { Produit, Tri } from "./types.ts";
 import {
   ajouterAuPanier,
   retirerDuPanier,
