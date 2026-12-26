@@ -6,6 +6,13 @@ import {
   totalPanier,
   changerQuantite
 } from "./panier.ts";
+const formulaire = trouver<HTMLFormElement>("#formulaire-promo");
+const champCode = trouver<HTMLInputElement>("#code");
+const messagePromo = trouver<HTMLParagraphElement>("#message-promo");
+const zoneSousTotal = trouver<HTMLSpanElement>("#sous-total");
+const zoneRemise = trouver<HTMLSpanElement>("#remise");
+const zoneLivraison = trouver<HTMLSpanElement>("#livraison");
+let codeApplique = "";
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
   if (!element) {
