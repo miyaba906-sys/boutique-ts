@@ -1,4 +1,4 @@
-import type { Produit, Tri } from "./types.ts";
+import { formatPrix, trierProduits, estTri, panierVersTexte, texteVersPanier } from "./outils.ts";
 import {
   ajouterAuPanier,
   retirerDuPanier,
@@ -29,13 +29,8 @@ const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const panierVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
-
-let panier: LignePanier[] = [];
-
-function majPanier(nouveau: LignePanier[]): void {
-  panier = nouveau;
-  afficherPanier();
-}
+const CLE_PANIER = "boutique-panier";
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem(CLE_PANIER), catalogue);
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -57,12 +52,11 @@ function creerCarte(produit: Produit): HTMLElement {
     bouton.disabled = true;
   }
 
-  bouton.addEventListener("click", () => {
-    majPanier(ajouterAuPanier(panier, produit));
-  });
-
-  carte.append(titre, prix, bouton);
-  return carte;
+  function majPanier(nouveau: LignePanier[]): void {
+  panier = nouveau;
+  localStorage.setItem(CLE_PANIER, panierVersTexte(panier));
+  afficherPanier();
+  afficherCatalogue();
 }
 
 function produitsAffiches(): Produit[] {
