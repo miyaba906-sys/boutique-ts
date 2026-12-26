@@ -1,7 +1,29 @@
 import type { LignePanier, Produit } from "./types.ts";
 
-export function ajouterAuPanier(panier: LignePanier[], produit: Produit): LignePanier[] {
-  const present = panier.some((ligne) => ligne.produit.id === produit.id);
+export function quantiteDans(
+  panier: LignePanier[],
+  idProduit: number
+): number {
+  const ligne = panier.find(
+    (ligne) => ligne.produit.id === idProduit
+  );
+
+  return ligne ? ligne.quantite : 0;
+}
+
+export function ajouterAuPanier(
+  panier: LignePanier[],
+  produit: Produit
+): LignePanier[] {
+  const quantiteActuelle = quantiteDans(panier, produit.id);
+
+  if (quantiteActuelle >= produit.stock) {
+    return panier;
+  }
+
+  const present = panier.some(
+    (ligne) => ligne.produit.id === produit.id
+  );
 
   if (!present) {
     return [...panier, { produit, quantite: 1 }];
@@ -14,14 +36,28 @@ export function ajouterAuPanier(panier: LignePanier[], produit: Produit): LigneP
   );
 }
 
-export function retirerDuPanier(panier: LignePanier[], id: number): LignePanier[] {
+export function retirerDuPanier(
+  panier: LignePanier[],
+  id: number
+): LignePanier[] {
   return panier.filter((ligne) => ligne.produit.id !== id);
 }
 
-export function nombreArticles(panier: LignePanier[]): number {
-  return panier.reduce((somme, ligne) => somme + ligne.quantite, 0);
+export function nombreArticles(
+  panier: LignePanier[]
+): number {
+  return panier.reduce(
+    (somme, ligne) => somme + ligne.quantite,
+    0
+  );
 }
 
-export function totalPanier(panier: LignePanier[]): number {
-  return panier.reduce((somme, ligne) => somme + ligne.produit.prix * ligne.quantite, 0);
+export function totalPanier(
+  panier: LignePanier[]
+): number {
+  return panier.reduce(
+    (somme, ligne) =>
+      somme + ligne.produit.prix * ligne.quantite,
+    0
+  );
 }
