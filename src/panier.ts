@@ -61,3 +61,22 @@ export function totalPanier(
     0
   );
 }
+export function changerQuantite(
+  panier: LignePanier[],
+  idProduit: number,
+  ecart: number
+): LignePanier[] {
+  return panier
+    .map((ligne) =>
+      ligne.produit.id === idProduit
+        ? {
+            ...ligne,
+            quantite: Math.min(
+              ligne.produit.stock,
+              ligne.quantite + ecart
+            ),
+          }
+        : ligne
+    )
+    .filter((ligne) => ligne.quantite > 0);
+}

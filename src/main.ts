@@ -1,9 +1,10 @@
-import "./style.css";
-import type { Produit, LignePanier } from "./types.ts";
-import { catalogue } from "./catalogue.ts";
-import { formatPrix } from "./outils.ts";
-import { ajouterAuPanier, retirerDuPanier, nombreArticles, totalPanier } from "./panier.ts";
-
+import {
+  ajouterAuPanier,
+  retirerDuPanier,
+  nombreArticles,
+  totalPanier,
+  changerQuantite
+} from "./panier.ts";
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
   if (!element) {
